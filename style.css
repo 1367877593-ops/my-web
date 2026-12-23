@@ -81,9 +81,6 @@ h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing
 .section-nav a.is-active{color:var(--accent);background:rgba(255,90,31,.09)}
 .section-nav a.is-active b{color:var(--accent)}
 .section-nav a.is-active::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;border-radius:2px;background:var(--accent);transform:translateX(-50%)}
-.lang{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:99px;padding:11px 20px;background:rgba(255,255,255,.55);font:600 12px var(--font-mono);letter-spacing:.14em;color:var(--ink);cursor:pointer;transition:.25s}
-.lang i{font-style:normal;color:var(--accent)}
-.lang:hover{border-color:var(--accent)}
 
 @media(max-width:1050px){
   .section-nav a b{display:none}
@@ -96,13 +93,12 @@ h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:700;letter-spacing
   .section-nav{padding:3px}
   .section-nav a{min-height:34px;padding-inline:6px}
   .section-nav a span{font-size:8px;letter-spacing:.02em}
-  .lang{gap:6px;padding:10px 12px;font-size:10px}
 }
 
-/* 右侧滚动进度刻度尺 */
-.rail{position:fixed;z-index:90;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.rail i{display:block;width:12px;height:1px;background:rgba(10,10,10,.2);transition:background .25s,width .25s}
-.rail i.on{background:var(--accent);width:22px}
+/* 右侧滚动进度刻度尺。--gut 最窄 24px，右距 + 亮起宽度要小于它，否则会压住正文 */
+.rail{position:fixed;z-index:90;right:4px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.rail i{display:block;width:8px;height:1px;background:rgba(10,10,10,.2);transition:background .25s,width .25s}
+.rail i.on{background:var(--accent);width:14px}
 
 /* ============ 首屏：3 屏滚动 ============ */
 .hero{position:relative;z-index:1}
@@ -505,7 +501,6 @@ body.lb-open{overflow:hidden}
   .wordmark{font-size:16px}
   .section-nav a{padding-inline:5px}
   .section-nav a span{font-size:7.5px}
-  .lang{padding:9px;font-size:10px;gap:6px}
   .hero-track{height:260vh}
   .hero-word{font-size:40vw}
   .mq-inner{font-size:clamp(38px,13vw,64px)}
